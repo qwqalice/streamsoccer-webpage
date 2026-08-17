@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="StreamSoccer: Event-Driven Memory for Streaming Soccer Commentary">
+    <meta name="keywords" content="streaming video understanding, soccer commentary, event memory, multimodal language model">
+    <meta property="og:title" content="StreamSoccer: Event-Driven Memory for Streaming Soccer Commentary">
+    <meta property="og:description" content="An event-driven system for causal streaming soccer commentary across current, recent, and historical context.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/figure1_streamsoccer_overview.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="StreamSoccer: Event-Driven Memory for Streaming Soccer Commentary">
+    <meta name="twitter:description" content="An event-driven system for causal streaming soccer commentary.">
+    <meta name="twitter:image" content="assets/images/figure1_streamsoccer_overview.webp">
+    <meta name="theme-color" content="#ffffff">
+    <title>StreamSoccer: Event-Driven Memory for Streaming Soccer Commentary</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="site-config.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <main id="main-content">
+      <section class="hero page-shell" id="home" aria-labelledby="page-title">
+        <h1 id="page-title">StreamSoccer: Event-Driven Memory for Streaming Soccer Commentary</h1>
+
+        <div class="identity" aria-live="polite">
+          <p class="authors" id="author-list">Authors to be announced</p>
+          <p class="affiliations" id="affiliation-list">Affiliations to be announced</p>
+          <p class="venue" id="venue-label">Preprint</p>
+        </div>
+
+        <div class="resource-buttons" aria-label="Project resources">
+          <a class="resource-button" data-resource="paper" href="#">
+            <img src="assets/icons/paper.svg" alt="" aria-hidden="true"> Paper
+          </a>
+          <a class="resource-button" data-resource="supplementary" href="#">
+            <img src="assets/icons/paper.svg" alt="" aria-hidden="true"> Supplementary
+          </a>
+          <a class="resource-button" data-resource="code" href="#">
+            <img src="assets/icons/code.svg" alt="" aria-hidden="true"> Code
+          </a>
+          <a class="resource-button" data-resource="video" href="#">
+            <img src="assets/icons/video.svg" alt="" aria-hidden="true"> Video
+          </a>
+        </div>
+
+        <figure class="paper-figure hero-figure">
+          <a class="image-link" href="assets/images/figure1_streamsoccer_overview.webp" target="_blank" rel="noopener" aria-label="Open the StreamSoccer teaser at full size">
+            <img src="assets/images/figure1_streamsoccer_overview.webp" alt="Three paired examples comparing streaming baselines and StreamSoccer for current-event, recent-window, and historical-memory commentary." fetchpriority="high">
+          </a>
+          <figcaption>Completed-event context under a causal stream. The three paired examples compare StreamingVLM and StreamSoccer within one 20-minute match segment selected to contain all three commentary tasks.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section section-light" id="abstract" aria-labelledby="abstract-title">
+        <div class="page-shell prose-section">
+          <h2 id="abstract-title">Abstract</h2>
+          <div class="prose">
+            <p>Streaming video understanding requires models to causally update state as video arrives and organize growing history into semantic units that can evolve, persist, and be recalled under bounded computation and memory. This challenge is especially pronounced in live soccer commentary, where a system must describe completed events, summarize recent play, recall earlier events, or remain silent using only information available before each utterance.</p>
+            <p>We present StreamSoccer, an event-driven system that uses event memory as its intermediate representation. A fixed-budget active memory integrates the stream; completed event states are retained locally and consolidated into retrievable historical records. A unified generator uses current, recent, and historical context to produce three commentary modes, while a rule-assisted scheduler selects a mode or silence. Unlike general streaming video-language models that organize history around frames, visual tokens, or caches, and soccer-commentary methods that rely on predefined clips or output timestamps, StreamSoccer explicitly models event lifecycles.</p>
+            <p>We construct a three-track streaming soccer commentary dataset and layered evaluation protocol. At common reference anchors, StreamSoccer obtains CIDEr scores of 38.62, 23.96, and 17.39 on current-event, recent-window, and historical-memory commentary, ranking first on the current-event and historical-memory tracks and second on recent-window. Controlled ablations show that local completed events improve all tracks; the full system performs best on all three, with the largest additional gain on recent-window commentary. Across 174 raw-video runs on 58 matches, per-minute RTF p95 remains approximately 0.10-0.22 without sustained growth with match history. These results indicate that event memory supports streaming soccer commentary across temporal scopes while controlling long-history computation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="demo" aria-labelledby="demo-title">
+        <div class="page-shell">
+          <h2 id="demo-title">Video Demo</h2>
+          <div class="video-frame" id="video-frame">
+            <div class="video-placeholder" id="video-placeholder">
+              <img src="assets/icons/video.svg" alt="" aria-hidden="true">
+              <p>Demo video coming soon</p>
+            </div>
+          </div>
+          <p class="external-video-link" id="external-video-link" hidden></p>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <section class="section page-shell" id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <figure class="paper-figure method-figure">
+          <a class="image-link" href="assets/images/figure3_streamsoccer_system_overview.svg" target="_blank" rel="noopener" aria-label="Open the StreamSoccer system overview at full size">
+            <img src="assets/images/figure3_streamsoccer_system_overview.svg" alt="StreamSoccer system overview showing online event memory, recent event buffer, historical records, scheduling, and commentary generation." loading="lazy">
+          </a>
+          <figcaption>Overview of StreamSoccer. Incoming clips are encoded as event tokens and update the active event state. When an event closes, its completed memory supports current-event commentary, enters the Recent Event Buffer, and is converted into Historical Event Records. The rule-assisted schedule selects a commentary mode or silence.</figcaption>
+        </figure>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <section class="section" id="experiments" aria-labelledby="experiments-title">
+        <div class="page-shell experiments-shell">
+          <h2 id="experiments-title">Experiments</h2>
+
+          <article class="experiment-block" id="quality">
+            <div class="subsection-heading">
+              <p class="eyebrow">5.1</p>
+              <h3>Commentary Quality</h3>
+            </div>
+            <div class="table-scroll" tabindex="0" aria-label="Scrollable commentary quality table">
+              <table class="results-table quality-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" scope="col">Method</th>
+                    <th rowspan="2" scope="col">Frames</th>
+                    <th rowspan="2" scope="col">Stream</th>
+                    <th rowspan="2" scope="col">Soccer FT</th>
+                    <th colspan="3" scope="colgroup">Current-event</th>
+                    <th colspan="3" scope="colgroup">Recent-window</th>
+                    <th colspan="3" scope="colgroup">Historical-memory</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">CIDEr</th><th scope="col">B@4</th><th scope="col">BS</th>
+                    <th scope="col">CIDEr</th><th scope="col">B@4</th><th scope="col">BS</th>
+                    <th scope="col">CIDEr</th><th scope="col">B@4</th><th scope="col">BS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="group-row"><th colspan="13" scope="rowgroup">Proprietary MLLMs</th></tr>
+                  <tr><th scope="row">GPT-5.4</th><td>16</td><td>-</td><td>-</td><td>5.93</td><td>0.0215</td><td>0.8586</td><td>14.28</td><td>0.0585</td><td>0.8784</td><td>7.75</td><td>0.0405</td><td>0.8723</td></tr>
+                  <tr><th scope="row">Qwen3.6-Max-Preview</th><td>16</td><td>-</td><td>-</td><td>1.00</td><td>0.0092</td><td>0.8613</td><td>3.23</td><td>0.0131</td><td>0.8576</td><td>3.95</td><td>0.0194</td><td>0.8655</td></tr>
+                  <tr class="group-row"><th colspan="13" scope="rowgroup">Streaming VLMs</th></tr>
+                  <tr><th scope="row">StreamingVLM</th><td>2 FPS</td><td>Yes</td><td>-</td><td>0.7351</td><td>0.0018</td><td>0.4337</td><td>0.0532</td><td>0.0015</td><td>0.4398</td><td>0.0313</td><td>0.0000</td><td>0.4464</td></tr>
+                  <tr><th scope="row">TimeChat-Online</th><td>2 FPS</td><td>Yes</td><td>-</td><td>1.2771</td><td>0.0000</td><td>0.4042</td><td>0.9740</td><td>0.0000</td><td>0.4685</td><td>1.0078</td><td>0.0000</td><td>0.4494</td></tr>
+                  <tr><th scope="row">VideoLLM-online</th><td>2 FPS</td><td>Yes</td><td>-</td><td>0.1595</td><td>0.0000</td><td>0.2345</td><td>0.0443</td><td>0.0000</td><td>0.2008</td><td>0.0477</td><td>0.0000</td><td>0.2393</td></tr>
+                  <tr class="group-row"><th colspan="13" scope="rowgroup">Soccer-Specific Models</th></tr>
+                  <tr><th scope="row">UniSoccer</th><td>30</td><td>-</td><td>Yes</td><td>30.97</td><td>0.2719</td><td>0.6782</td><td><strong>27.85</strong></td><td><strong>0.0730</strong></td><td>0.6510</td><td>5.69</td><td>0.0317</td><td>0.5679</td></tr>
+                  <tr><th scope="row">SoccerMaster</th><td>30</td><td>-</td><td>Yes</td><td>33.35</td><td>0.2650</td><td>0.6827</td><td>23.46</td><td>0.0569</td><td>0.5984</td><td>7.37</td><td>0.0273</td><td>0.5418</td></tr>
+                  <tr class="ours-row"><th scope="row">StreamSoccer (Ours)</th><td>2 FPS</td><td>Yes</td><td>Yes</td><td><strong>38.62</strong></td><td><strong>0.2929</strong></td><td><strong>0.9734</strong></td><td>23.96</td><td>0.0652</td><td><strong>0.9612</strong></td><td><strong>17.39</strong></td><td><strong>0.0451</strong></td><td><strong>0.9636</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">Commentary quality at shared causal output anchors. CIDEr uses the 100x scale; B@4 denotes BLEU-4 and BS denotes BERTScore-F1. Soccer-specific historical rows are sparse-history compatibility comparisons.</p>
+            <div class="interpretation"><strong>Result.</strong> StreamSoccer achieves the highest reported CIDEr on current-event and historical-memory commentary and ranks second on recent-window commentary. Recent multi-event aggregation remains its main relative weakness.</div>
+          </article>
+
+          <article class="experiment-block" id="efficiency">
+            <div class="subsection-heading">
+              <p class="eyebrow">5.2</p>
+              <h3>Long-History Efficiency</h3>
+            </div>
+            <figure class="paper-figure efficiency-figure">
+              <a class="image-link" href="assets/images/section5_3_per_minute_rtf.svg" target="_blank" rel="noopener" aria-label="Open the per-minute RTF figure at full size">
+                <img src="assets/images/section5_3_per_minute_rtf.svg" alt="Per-minute raw-video real-time factor comparing StreamSoccer with streaming video-language models over a full match." loading="lazy">
+              </a>
+              <figcaption>Raw per-minute RTF p95 over 58 source-clean matches and 174 runs (lower is better). TimeChat-Online stops at its context limit.</figcaption>
+            </figure>
+            <div class="table-scroll" tabindex="0">
+              <table class="results-table compact-table">
+                <thead><tr><th scope="col">Method</th><th scope="col">T15</th><th scope="col">T30</th><th scope="col">T45</th><th scope="col">T90</th><th scope="col">Peak VRAM</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">StreamingVLM</th><td>0.274</td><td>0.285</td><td>0.291</td><td>0.285</td><td>17,072 MiB</td></tr>
+                  <tr><th scope="row">TimeChat-Online*</th><td>0.138</td><td>0.231</td><td>0.322</td><td>-</td><td>77,603 MiB</td></tr>
+                  <tr><th scope="row">VideoLLM-online</th><td>0.171</td><td>0.259</td><td>0.328</td><td>0.559</td><td>50,969 MiB</td></tr>
+                  <tr class="ours-row"><th scope="row">StreamSoccer</th><td><strong>0.110</strong></td><td><strong>0.119</strong></td><td><strong>0.119</strong></td><td><strong>0.122</strong></td><td>17,996 MiB</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">T15-T90 are p95 cumulative RTFs under the same 2 FPS workload; values below 1 are faster than real time. Peak VRAM is the p95 value at the last valid horizon. *TimeChat-Online has no T90 value because its supported context ends before that horizon.</p>
+          </article>
+
+          <article class="experiment-block" id="ablations">
+            <div class="subsection-heading">
+              <p class="eyebrow">5.3</p>
+              <h3>Ablations and Representation Comparisons</h3>
+            </div>
+            <div class="table-scroll" tabindex="0">
+              <table class="results-table compact-table">
+                <thead><tr><th scope="col">Representation</th><th scope="col">Tok-F1</th><th scope="col">B@4</th><th scope="col">METEOR</th><th scope="col">ROUGE-L</th><th scope="col">CIDEr</th></tr></thead>
+                <tbody>
+                  <tr class="ours-row"><th scope="row">Recurrent memory</th><td><strong>0.2642</strong></td><td><strong>0.2777</strong></td><td><strong>0.2358</strong></td><td><strong>0.4335</strong></td><td><strong>37.40</strong></td></tr>
+                  <tr><th scope="row">Operational-event pooling</th><td>0.2290</td><td>0.2556</td><td>0.2192</td><td>0.3986</td><td>22.20</td></tr>
+                  <tr><th scope="row">Fixed-time pooling</th><td>0.2108</td><td>0.2462</td><td>0.2104</td><td>0.3916</td><td>15.72</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">Matched memory-to-record representation comparison on 1,726 events from 49 matches.</p>
+
+            <div class="comparison-grid">
+              <div>
+                <h4>Paired Tok-F1 differences</h4>
+                <div class="table-scroll" tabindex="0">
+                  <table class="results-table compact-table mini-table">
+                    <thead><tr><th scope="col">Comparison</th><th scope="col">Mean</th><th scope="col">95% paired CI</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Memory - event pooling</th><td>0.0351</td><td>[0.0259, 0.0444]</td></tr>
+                      <tr><th scope="row">Memory - fixed pooling</th><td>0.0533</td><td>[0.0448, 0.0625]</td></tr>
+                      <tr><th scope="row">Event pooling - fixed pooling</th><td>0.0182</td><td>[0.0114, 0.0252]</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4>Memory-scope analysis</h4>
+                <div class="table-scroll" tabindex="0">
+                  <table class="results-table compact-table mini-table">
+                    <thead><tr><th scope="col">Configuration</th><th scope="col">Current</th><th scope="col">Recent</th><th scope="col">Historical</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Current memory only</th><td>33.03</td><td>15.06</td><td>13.22</td></tr>
+                      <tr><th scope="row">+ local event-memory buffer</th><td>38.57</td><td>17.96</td><td>17.22</td></tr>
+                      <tr class="ours-row"><th scope="row">Full three-scope model</th><td><strong>38.62</strong></td><td><strong>23.96</strong></td><td><strong>17.39</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="interpretation"><strong>Interpretation.</strong> Event-aligned temporal support improves over a fixed trailing window, and recurrent state formation improves further under matched event support. Separately trained memory-scope configurations show that recent completed events improve all three tracks and that the full model performs best overall. These are configuration-level comparisons rather than inference-only interventions on one checkpoint.</div>
+          </article>
+
+          <article class="experiment-block" id="semantic-audit">
+            <div class="subsection-heading">
+              <p class="eyebrow">5.4</p>
+              <h3>Blinded Semantic Audit</h3>
+            </div>
+            <div class="table-scroll" tabindex="0">
+              <table class="results-table compact-table">
+                <thead><tr><th scope="col">Method</th><th scope="col">Current</th><th scope="col">Recent</th><th scope="col">Historical</th><th scope="col">Overall [95% CI]</th><th scope="col">Response</th></tr></thead>
+                <tbody>
+                  <tr class="ours-row"><th scope="row">StreamSoccer</th><td><strong>90.73</strong></td><td><strong>96.63</strong></td><td><strong>95.21</strong></td><td><strong>93.16 [92.32, 94.01]</strong></td><td>100.00</td></tr>
+                  <tr><th scope="row">StreamingVLM</th><td>8.68</td><td>3.37</td><td>4.38</td><td>6.44 [5.65, 7.21]</td><td>93.77</td></tr>
+                  <tr><th scope="row">TimeChat-Online</th><td>0.59</td><td>0.00</td><td>0.41</td><td>0.40 [0.21, 0.61]</td><td>41.20</td></tr>
+                  <tr><th scope="row">VideoLLM-online</th><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00 [0.00, 0.00]</td><td>64.61</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">Strict win rate and response rate (%) from a four-way blinded audit over 3,789 test anchors from 63 matches using a temperature-zero GPT-5.6-terra judge. Missing outputs remain in the fixed denominator and cannot win.</p>
+            <div class="boundary-note"><strong>Interpretation boundary.</strong> <code>NO_RESPONSE</code> remains in its randomized slot and cannot win. This single-judge audit measures availability-aware, reference-conditioned preference under a frozen prompt; it does not establish human preference or claim-level factual correctness.</div>
+          </article>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <section class="section" id="qualitative" aria-labelledby="qualitative-title">
+        <div class="page-shell qualitative-shell">
+          <h2 id="qualitative-title">Qualitative Results</h2>
+            <div class="gallery" data-gallery>
+              <div class="gallery-toolbar">
+                <div class="gallery-tabs" role="tablist" aria-label="Qualitative cases">
+                  <button type="button" role="tab" id="case-tab-1" aria-controls="case-panel-1" aria-selected="true" tabindex="0" data-case="1">Case 1</button>
+                  <button type="button" role="tab" id="case-tab-2" aria-controls="case-panel-2" aria-selected="false" tabindex="-1" data-case="2">Case 2</button>
+                  <button type="button" role="tab" id="case-tab-3" aria-controls="case-panel-3" aria-selected="false" tabindex="-1" data-case="3">Case 3</button>
+                  <button type="button" role="tab" id="case-tab-4" aria-controls="case-panel-4" aria-selected="false" tabindex="-1" data-case="4">Case 4</button>
+                  <button type="button" role="tab" id="case-tab-5" aria-controls="case-panel-5" aria-selected="false" tabindex="-1" data-case="5">Case 5</button>
+                </div>
+                <div class="gallery-actions">
+                  <button type="button" class="gallery-arrow" data-gallery-prev aria-label="Previous case">&#8592;</button>
+                  <button type="button" class="gallery-arrow" data-gallery-next aria-label="Next case">&#8594;</button>
+                </div>
+              </div>
+
+              <div class="gallery-panels">
+                <figure class="gallery-panel is-active" role="tabpanel" id="case-panel-1" aria-labelledby="case-tab-1" data-panel="1">
+                  <button class="gallery-image-button" type="button" data-lightbox="assets/images/case_gallery_row_01.webp" aria-label="Enlarge qualitative case 1">
+                    <img src="assets/images/case_gallery_row_01.webp" alt="Qualitative case 1 across current-event, recent-window, and historical-memory commentary." loading="lazy">
+                  </button>
+                </figure>
+                <figure class="gallery-panel" role="tabpanel" id="case-panel-2" aria-labelledby="case-tab-2" data-panel="2">
+                  <button class="gallery-image-button" type="button" data-lightbox="assets/images/case_gallery_row_02.webp" aria-label="Enlarge qualitative case 2">
+                    <img src="assets/images/case_gallery_row_02.webp" alt="Qualitative case 2 across current-event, recent-window, and historical-memory commentary." loading="lazy">
+                  </button>
+                </figure>
+                <figure class="gallery-panel" role="tabpanel" id="case-panel-3" aria-labelledby="case-tab-3" data-panel="3">
+                  <button class="gallery-image-button" type="button" data-lightbox="assets/images/case_gallery_row_03.webp" aria-label="Enlarge qualitative case 3">
+                    <img src="assets/images/case_gallery_row_03.webp" alt="Qualitative case 3 across current-event, recent-window, and historical-memory commentary." loading="lazy">
+                  </button>
+                </figure>
+                <figure class="gallery-panel" role="tabpanel" id="case-panel-4" aria-labelledby="case-tab-4" data-panel="4">
+                  <button class="gallery-image-button" type="button" data-lightbox="assets/images/case_gallery_row_04.webp" aria-label="Enlarge qualitative case 4">
+                    <img src="assets/images/case_gallery_row_04.webp" alt="Qualitative case 4 across current-event, recent-window, and historical-memory commentary." loading="lazy">
+                  </button>
+                </figure>
+                <figure class="gallery-panel" role="tabpanel" id="case-panel-5" aria-labelledby="case-tab-5" data-panel="5">
+                  <button class="gallery-image-button" type="button" data-lightbox="assets/images/case_gallery_row_05.webp" aria-label="Enlarge qualitative case 5">
+                    <img src="assets/images/case_gallery_row_05.webp" alt="Qualitative case 5 across current-event, recent-window, and historical-memory commentary." loading="lazy">
+                  </button>
+                </figure>
+              </div>
+              <p class="table-caption">Five frozen qualitative cases covering current-event, recent-window, and historical-memory commentary. Red text marks wording heuristically flagged as unsupported, repetitive, malformed, or generic; green text marks StreamSoccer wording heuristically aligned to the reference event or evidence. The colors are qualitative reading aids, not population-level error rates.</p>
+            </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <section class="section page-shell" id="citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <div class="citation-card citation-only">
+            <div class="citation-heading">
+              <h3>BibTeX</h3>
+              <button class="copy-button" type="button" id="copy-bibtex" disabled>
+                <img src="assets/icons/copy.svg" alt="" aria-hidden="true"> Copy
+              </button>
+            </div>
+            <pre id="bibtex-block"><code>Citation will be available upon release.</code></pre>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-header">
+        <h2 id="lightbox-title">Qualitative case</h2>
+        <button type="button" id="lightbox-close" aria-label="Close enlarged image">Close</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-image" alt="Enlarged qualitative case">
+      </div>
+    </dialog>
+  </body>
+</html>
