@@ -7,15 +7,15 @@ window.STREAMSOCCER_SITE_CONFIG = {
     paper: "",
     supplementary: "",
     code: "",
-    video: ""
+    video: "https://www.bilibili.com/video/BV1X88G6KEi8/"
   },
   video: {
     // Supported providers: "youtube" or "bilibili".
     // YouTube uses the video ID; Bilibili accepts a BV ID or AV numeric ID.
-    provider: "",
-    id: "",
+    provider: "bilibili",
+    id: "BV1X88G6KEi8",
     // Public watch-page URL shown below the embed.
-    url: ""
+    url: "https://www.bilibili.com/video/BV1X88G6KEi8/"
   },
   bibtex: ""
 };
