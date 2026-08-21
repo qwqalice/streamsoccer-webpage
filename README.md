@@ -16,8 +16,7 @@ Then open `http://localhost:8000/`.
 
 Edit `site-config.js` before release. It is the only file that should contain
 the public author list, affiliations, contact address, paper/code/video URLs,
-and BibTeX. Empty values are rendered as neutral placeholders or
-`Coming Soon` states.
+and BibTeX. Resource buttons without a configured URL are not rendered.
 
 The demo supports either YouTube or Bilibili embeds. The repository intentionally
 does not include the full local demo video.

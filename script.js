@@ -26,24 +26,13 @@ document.documentElement.classList.add("js");
       const url = typeof links[key] === "string" ? links[key].trim() : "";
 
       if (!url) {
-        anchor.removeAttribute("href");
-        anchor.removeAttribute("target");
-        anchor.classList.add("is-disabled");
-        anchor.setAttribute("aria-disabled", "true");
-        if (!anchor.querySelector(".coming-soon")) {
-          const label = document.createElement("span");
-          label.className = "coming-soon";
-          label.textContent = "Coming Soon";
-          anchor.appendChild(label);
-        }
+        anchor.remove();
         return;
       }
 
       anchor.href = url;
       anchor.target = "_blank";
       anchor.rel = "noopener";
-      anchor.classList.remove("is-disabled");
-      anchor.removeAttribute("aria-disabled");
     });
   }
 
